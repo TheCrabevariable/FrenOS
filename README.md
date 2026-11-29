@@ -41,6 +41,7 @@ FrenOS is a flavour of Arch Linux that i made with what i like about it, and i b
 ## Repository Structure
 
 ```
+build.sh                 # Convenience wrapper: builds the ISO from the repo root
 arf-linux/               # Installer scripts, dotfiles, patches
   install.sh             # Stage2 post-install script (copied to installed system)
   packages.txt           # Official + AUR package list (reference mirror of install.sh arrays)
@@ -49,7 +50,7 @@ arf-linux/               # Installer scripts, dotfiles, patches
     firefox/             # Firefox policies (uBlock Origin + Tokyo Night V3)
     frenos/              # fren-welcome (keybinds cheat sheet app)
 arf-linux-iso/           # ISO build profile
-  build.sh               # Builds the bootable ISO with archiso
+  build.sh               # Actual archiso builder (called by ../build.sh)
   profiledir/            # archiso config, airootfs overlay, arf-installer
     airootfs/opt/arf-linux/     # Bundled copy of arf-linux/ (copied at build time)
     airootfs/usr/local/bin/arf-installer  # Stage1 installer (--ask / --run / both)
@@ -61,12 +62,15 @@ Pre-built ISOs are available from the [releases page](https://github.com/TheCrab
 
 ## Build from source
 
+From the repository root:
+
 ```sh
-cd arf-linux-iso
 sudo ./build.sh
 ```
 
-Requires `archiso` on an Arch Linux system. Output: `out/frenos-<YYYY.MM>-x86_64.iso`.
+The root `build.sh` is a wrapper around `arf-linux-iso/build.sh`; you can also invoke the inner script directly with `cd arf-linux-iso && sudo ./build.sh`.
+
+Requires `archiso` on an Arch Linux system (the script installs it with pacman if missing). Output: `arf-linux-iso/out/frenos-<YYYY.MM>-x86_64.iso`.
 
 ## Install
 
