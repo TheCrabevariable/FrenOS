@@ -9,6 +9,28 @@ if f then
   end
 end
 
+-- Keyboard layout: written by the FrenOS installer to ~/.config/hypr/kb_layout
+-- Falls back to "us" when the file is absent (e.g. manual setup).
+local kbf = os.getenv("HOME") .. "/.config/hypr/kb_layout"
+local kb_layout = "us"
+local kbh = io.open(kbf, "r")
+if kbh then
+  local val = kbh:read("*l")
+  kbh:close()
+  if val and val ~= "" then kb_layout = val end
+end
+
+-- Keyboard variant (us+dvorak, de+nodeadkeys, ...). Stays empty when the
+-- installer recorded none, which tells Hyprland to use the layout's default.
+local kb_variant = ""
+local kbfv = os.getenv("HOME") .. "/.config/hypr/kb_variant"
+local kbvh = io.open(kbfv, "r")
+if kbvh then
+  local val = kbvh:read("*l")
+  kbvh:close()
+  if val then kb_variant = val end
+end
+
 -- Autostart
 hl.on("hyprland.start", function()
   -- Also apply on fresh startup (Wayland socket is ready here)
@@ -34,7 +56,8 @@ hl.on("hyprland.start", function()
   -- Input config (hl.config uses native Lua — no legacy parser needed)
   hl.config({
     input = {
-      kb_layout = "us",
+      kb_layout = kb_layout,
+      kb_variant = kb_variant,
       follow_mouse = 1,
       sensitivity = 0,
       touchpad = { natural_scroll = false, disable_while_typing = false }
@@ -60,8 +83,8 @@ hl.env("GTK_THEME", "Tokyonight-Dark")
 -- General settings
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = 20,
+    gaps_in = 2,
+    gaps_out = 2,
     border_size = 2,
     col = {
       active_border = "rgb(7aa2f7)",
@@ -72,10 +95,10 @@ hl.config({
     layout = "dwindle",
   },
   decoration = {
-    rounding = 5,
+    rounding = 2,
     blur = {
       enabled = true,
-      size = 3,
+      size = 2,
       passes = 2,
       vibrancy = 0.15,
     },
@@ -90,7 +113,7 @@ hl.config({
     force_default_wallpaper = -1,
     disable_hyprland_logo = true,
     mouse_move_focuses_monitor = true,
-    vrr = 1,
+    vrr = 0,
   },
 
 })
@@ -201,6 +224,3 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-
--- Window rules: float kitty
-hl.window_rule({ match = { class = "kitty" }, float = true })

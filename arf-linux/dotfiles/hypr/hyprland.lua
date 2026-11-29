@@ -83,8 +83,8 @@ hl.env("GTK_THEME", "Tokyonight-Dark")
 -- General settings
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = 20,
+    gaps_in = 2,
+    gaps_out = 2,
     border_size = 2,
     col = {
       active_border = "rgb(7aa2f7)",
@@ -95,10 +95,10 @@ hl.config({
     layout = "dwindle",
   },
   decoration = {
-    rounding = 5,
+    rounding = 2,
     blur = {
       enabled = true,
-      size = 3,
+      size = 2,
       passes = 2,
       vibrancy = 0.15,
     },
@@ -113,7 +113,7 @@ hl.config({
     force_default_wallpaper = -1,
     disable_hyprland_logo = true,
     mouse_move_focuses_monitor = true,
-    vrr = 1,
+    vrr = 0,
   },
 
 })
@@ -224,6 +224,3 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-
--- Window rules: float kitty
-hl.window_rule({ match = { class = "kitty" }, float = true })
